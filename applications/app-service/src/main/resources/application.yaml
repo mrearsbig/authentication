@@ -1,24 +1,32 @@
-##Spring Configuration
 server:
   port: 8080
-
 spring:
   application:
-    name: authentication
+    name: "authentication"
   devtools:
     add-properties: false
   h2:
     console:
       enabled: true
-      path: /h2
+      path: "/h2"
   profiles:
-    include:
-
+    include: null
 adapters:
   r2dbc:
-    host: localhost
+    host: "localhost"
     port: 5432
-    database: authentication
-    schema: public
-    username: postgres
-    password: rajkes-picmeS-jegpa4
+    database: "authentication"
+    schema: "public"
+    username: "postgres"
+    password: "rajkes-picmeS-jegpa4"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"

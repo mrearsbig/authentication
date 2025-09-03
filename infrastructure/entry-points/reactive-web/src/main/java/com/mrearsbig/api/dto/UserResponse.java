@@ -1,0 +1,27 @@
+package com.mrearsbig.api.dto;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder(toBuilder = true)
+public class UserResponse {
+    private UUID id;
+    private String firstName;
+    private String lastName;
+    private String document;
+    private LocalDate birthdate;
+    private String address;
+    private String phoneNumber;
+    private String email;
+    private Double baseSalary;
+}

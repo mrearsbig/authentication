@@ -1,0 +1,16 @@
+package com.mrearsbig.api.helper;
+
+import com.mrearsbig.api.dto.Response;
+
+import lombok.experimental.UtilityClass;
+
+@UtilityClass
+public class ResponseUtil {
+    public static <T> Response<T> responseSuccess(T data) {
+        return Response.<T>builder()
+                .code("AUT_201")
+                .message("Successfully registered user")
+                .data(data)
+                .build();
+    }
+}
