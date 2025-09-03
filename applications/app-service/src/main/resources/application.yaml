@@ -1,6 +1,7 @@
 ##Spring Configuration
 server:
   port: 8080
+
 spring:
   application:
     name: authentication
@@ -12,3 +13,12 @@ spring:
       path: /h2
   profiles:
     include:
+
+adapters:
+  r2dbc:
+    host: localhost
+    port: 5432
+    database: authentication
+    schema: public
+    username: postgres
+    password: rajkes-picmeS-jegpa4
