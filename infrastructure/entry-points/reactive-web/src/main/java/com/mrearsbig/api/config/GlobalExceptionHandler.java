@@ -3,6 +3,7 @@ package com.mrearsbig.api.config;
 import java.util.List;
 import java.util.Set;
 
+import org.mapstruct.control.MappingControl.Use;
 import org.springframework.boot.web.reactive.error.ErrorWebExceptionHandler;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -12,6 +13,7 @@ import org.springframework.web.server.ServerWebExchange;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mrearsbig.api.dto.Response;
+import com.mrearsbig.model.config.UserException;
 import com.mrearsbig.model.config.ValidationException;
 
 import jakarta.validation.ConstraintViolation;
@@ -57,10 +59,20 @@ public class GlobalExceptionHandler implements ErrorWebExceptionHandler {
                 }).flatMap(response -> {
                     if (ex instanceof ValidationException validationEx) {
                         log.warn("Validation error: {}", validationEx.getMessage());
-                        return buildErrorResponse(exchange, HttpStatus.CONFLICT, Response.builder()
-                                .code(validationEx.getCode())
-                                .message(validationEx.getMessage())
-                                .build());
+                        return buildErrorResponse(exchange, HttpStatus.CONFLICT,
+                                Response.builder()
+                                        .code(validationEx.getCode())
+                                        .message(validationEx.getMessage())
+                                        .build());
+                    }
+
+                    if (ex instanceof UserException userEx) {
+                        log.warn("User error: {}", userEx.getMessage());
+                        return buildErrorResponse(exchange, HttpStatus.NOT_FOUND,
+                                Response.builder()
+                                        .code(userEx.getCode())
+                                        .message(userEx.getMessage())
+                                        .build());
                     }
 
                     if (ex instanceof ConstraintViolationException businessEx) {
@@ -74,7 +86,7 @@ public class GlobalExceptionHandler implements ErrorWebExceptionHandler {
                                                     .build());
                                 });
                     }
-                    
+
                     log.error("Unexpected error", ex);
                     return buildErrorResponse(exchange, HttpStatus.INTERNAL_SERVER_ERROR, Response.builder()
                             .code("GEN_500")

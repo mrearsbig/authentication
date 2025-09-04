@@ -83,6 +83,16 @@ public class UserHandler {
                 .map(mapper::toResponse)
                 .flatMap(response -> ServerResponse.status(HttpStatus.CREATED)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .bodyValue(ResponseUtil.responseSuccess(response)));
+                        .bodyValue(ResponseUtil.responseCreated(response)));
+    }
+
+    public Mono<ServerResponse> existsByEmailAndDocument(ServerRequest serverRequest) {
+        String email = serverRequest.queryParam("email").orElse("");
+        String document = serverRequest.queryParam("document").orElse("");
+
+        return userUseCase.existsByEmailAndDocument(email, document)
+                .flatMap(exists -> ServerResponse.status(HttpStatus.OK)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .bodyValue(ResponseUtil.responseSuccess(exists)));
     }
 }

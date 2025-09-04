@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.ServerResponse;
 
+import static org.springframework.web.reactive.function.server.RequestPredicates.GET;
 import static org.springframework.web.reactive.function.server.RequestPredicates.POST;
 import static org.springframework.web.reactive.function.server.RouterFunctions.route;
 
@@ -23,6 +24,7 @@ public class UserRouterRest {
         produces = MediaType.APPLICATION_JSON_VALUE
     )
     public RouterFunction<ServerResponse> routerFunction(UserHandler handler) {
-        return route(POST("/api/v1/users"), handler::register);
+        return route(POST("/api/v1/users"), handler::register)
+                .andRoute(GET("/api/v1/users"), handler::existsByEmailAndDocument);
     }
 }
