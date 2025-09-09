@@ -1,6 +1,6 @@
 package com.mrearsbig.api.helper;
 
-import com.mrearsbig.api.dto.Response;
+import com.mrearsbig.api.dto.user.Response;
 
 import lombok.experimental.UtilityClass;
 

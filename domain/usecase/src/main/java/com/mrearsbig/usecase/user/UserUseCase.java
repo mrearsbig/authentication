@@ -1,6 +1,6 @@
 package com.mrearsbig.usecase.user;
 
-import com.mrearsbig.model.config.UserException;
+import com.mrearsbig.model.auth.gateways.PasswordHasher;
 import com.mrearsbig.model.config.ValidationException;
 import com.mrearsbig.model.user.User;
 import com.mrearsbig.model.user.gateways.UserRepository;
@@ -13,15 +13,20 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 public class UserUseCase {
     private final UserRepository userRepository;
+    private final PasswordHasher passwordHasher;
 
     public Mono<User> register(User user) {
         log.info("Start registering user: {}", user);
+
         return userRepository.existsByEmailAndDocument(user.getEmail(), user.getDocument())
-                .filter(exist -> !exist)
-                .switchIfEmpty(Mono.error(new ValidationException("AUT_409", "The email is already registered")))
-                .then(userRepository.register(user)
-                        .doOnSuccess(userSaved -> log.info("User registered successfully: {}", userSaved))
-                        .doOnError(error -> log.error("Error registering user: {}", error.getMessage())));
+                .flatMap(exists -> exists
+                        ? Mono.error(new ValidationException("AUT_409", "The email is already registered"))
+                        : userRepository.register(
+                                user.toBuilder()
+                                        .password(passwordHasher.hash(user.getPassword()))
+                                        .build())
+                                .doOnSuccess(userSaved -> log.info("User registered successfully: {}", userSaved)))
+                .doOnError(error -> log.error("Error registering user: {}", error.getMessage()));
     }
 
     public Mono<Boolean> existsByEmailAndDocument(String email, String document) {

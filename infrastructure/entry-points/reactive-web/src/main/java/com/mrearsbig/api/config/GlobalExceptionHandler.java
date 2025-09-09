@@ -12,7 +12,7 @@ import org.springframework.web.server.ServerWebExchange;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mrearsbig.api.dto.Response;
+import com.mrearsbig.api.dto.user.Response;
 import com.mrearsbig.model.config.UserException;
 import com.mrearsbig.model.config.ValidationException;
 

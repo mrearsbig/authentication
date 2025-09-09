@@ -8,7 +8,10 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
-@ContextConfiguration(classes = {RouterRest.class, Handler.class})
+import com.mrearsbig.api.handler.AuthHandler;
+import com.mrearsbig.api.router.AuthRouterRest;
+
+@ContextConfiguration(classes = {AuthRouterRest.class, AuthHandler.class})
 @WebFluxTest
 class RouterRestTest {
 

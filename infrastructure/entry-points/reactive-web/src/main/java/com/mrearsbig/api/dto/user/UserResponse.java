@@ -1,4 +1,4 @@
-package com.mrearsbig.api.dto;
+package com.mrearsbig.api.dto.user;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -23,5 +23,7 @@ public class UserResponse {
     private String address;
     private String phoneNumber;
     private String email;
+    private String password;
     private Double baseSalary;
+    private Long role;
 }

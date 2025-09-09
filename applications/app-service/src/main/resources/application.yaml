@@ -17,8 +17,8 @@ adapters:
     port: 5432
     database: "authentication"
     schema: "public"
-    username: "postgres"
-    password: "rajkes-picmeS-jegpa4"
+    username: "${DB_USERNAME}"
+    password: "${DB_PASSWORD}"
 management:
   endpoints:
     web:
@@ -30,3 +30,7 @@ management:
         enabled: true
 cors:
   allowed-origins: "http://localhost:4200,http://localhost:8080"
+security:
+  jwt:
+    secret-base64: "${JWT_SECRET_BASE64}"
+    expiration-ms: "${JWT_EXPIRATION_MS:3600000}"

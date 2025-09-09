@@ -4,6 +4,8 @@ import lombok.Builder;
 import java.time.LocalDate;
 import java.util.UUID;
 
+import com.mrearsbig.model.role.Role;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,5 +25,7 @@ public class User {
     private String address;
     private String phoneNumber;
     private String email;
+    private String password;
     private Double baseSalary;
+    private Role role;
 }

@@ -1,4 +1,4 @@
-package com.mrearsbig.api;
+package com.mrearsbig.api.handler;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
 
-import com.mrearsbig.api.dto.Response;
-import com.mrearsbig.api.dto.UserRequest;
+import com.mrearsbig.api.dto.user.Response;
+import com.mrearsbig.api.dto.user.UserRequest;
 import com.mrearsbig.api.helper.ResponseUtil;
 import com.mrearsbig.api.helper.UserMapper;
 import com.mrearsbig.api.helper.ValidatorUtil;
@@ -78,7 +78,7 @@ public class UserHandler {
     public Mono<ServerResponse> register(ServerRequest serverRequest) {
         return serverRequest.bodyToMono(UserRequest.class)
                 .flatMap(validatorUtil::validate)
-                .map(mapper::toModel)
+                .map(mapper::toDomain)
                 .flatMap(userUseCase::register)
                 .map(mapper::toResponse)
                 .flatMap(response -> ServerResponse.status(HttpStatus.CREATED)

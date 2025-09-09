@@ -1,4 +1,4 @@
-package com.mrearsbig.api.dto;
+package com.mrearsbig.api.dto.user;
 
 import java.util.List;
 

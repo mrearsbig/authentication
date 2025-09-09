@@ -11,5 +11,6 @@ import reactor.core.publisher.Mono;
 
 // TODO: This file is just an example, you should delete or modify it
 public interface UserReactiveRepository extends ReactiveCrudRepository<UserEntity, UUID>, ReactiveQueryByExampleExecutor<UserEntity> {
+        Mono<UserEntity> findByEmail(String email);
         Mono<Boolean> existsByEmailAndDocument(String email, String document);
 }
