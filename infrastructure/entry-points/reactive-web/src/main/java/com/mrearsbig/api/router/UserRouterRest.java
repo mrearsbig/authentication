@@ -27,6 +27,7 @@ public class UserRouterRest {
     )
     public RouterFunction<ServerResponse> userRouterFunction(UserHandler handler) {
         return route(POST("/api/v1/users"), handler::register)
-                .andRoute(GET("/api/v1/users"), handler::existsByEmailAndDocument);
+                .andRoute(GET("/api/v1/users"), handler::existsByEmailAndDocument)
+                .andRoute(GET("/api/v1/users/email"), handler::findByEmail);
     }
 }

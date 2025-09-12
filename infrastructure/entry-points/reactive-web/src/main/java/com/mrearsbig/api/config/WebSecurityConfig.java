@@ -19,7 +19,16 @@ public class WebSecurityConfig {
                 .formLogin(ServerHttpSecurity.FormLoginSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(HttpMethod.OPTIONS).permitAll()
-                        .pathMatchers("/api/v1/login", "/api/v1/users").permitAll()
+                        // 👇 Endpoints públicos de tu app
+                        .pathMatchers("/api/v1/login", "/api/v1/users", "/api/v1/users/email").permitAll()
+                        // 👇 Swagger & OpenAPI
+                        .pathMatchers(
+                                "/v3/api-docs/**",
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/webjars/**"
+                        ).permitAll()
+                        // 👇 Todo lo demás requiere autenticación
                         .anyExchange().authenticated()
                 )
                 .build();

@@ -11,6 +11,13 @@ public class ValidationException extends RuntimeException {
     private final String code;
     private final Map<String, String> errors;
 
+    // Constructor with all arguments
+    public ValidationException(String code, String message, Map<String, String> errors) {
+        super(message);
+        this.code = code;
+        this.errors = errors;
+    }
+
     public ValidationException(String code, String message) {
         super(message);
         this.code = code;

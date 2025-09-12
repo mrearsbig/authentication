@@ -13,7 +13,6 @@ import com.mrearsbig.api.helper.ResponseUtil;
 import com.mrearsbig.api.helper.UserMapper;
 import com.mrearsbig.api.helper.ValidatorUtil;
 import com.mrearsbig.usecase.user.UserUseCase;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -94,5 +93,15 @@ public class UserHandler {
                 .flatMap(exists -> ServerResponse.status(HttpStatus.OK)
                         .contentType(MediaType.APPLICATION_JSON)
                         .bodyValue(ResponseUtil.responseSuccess(exists)));
+    }
+
+    public Mono<ServerResponse> findByEmail(ServerRequest serverRequest) {
+        String email = serverRequest.queryParam("email").orElse("");
+
+        return userUseCase.findByEmail(email)
+                .map(mapper::toResponse)
+                .flatMap(response -> ServerResponse.status(HttpStatus.OK)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .bodyValue(response));
     }
 }

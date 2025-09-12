@@ -37,7 +37,11 @@ public class SecurityHeadersConfig implements WebFilter {
         String method = exchange.getRequest().getMethod().name();
 
         // Ruta pública
-        if (path.equals("/api/v1/login")) {
+        if (path.equals("/api/v1/login")
+                || path.startsWith("/v3/api-docs")
+                || path.startsWith("/swagger-ui")
+                || path.startsWith("/swagger-resources")
+                || path.startsWith("/webjars")) {
             return chain.filter(exchange);
         }
 
