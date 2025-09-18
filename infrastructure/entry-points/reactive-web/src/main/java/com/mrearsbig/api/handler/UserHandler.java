@@ -102,6 +102,6 @@ public class UserHandler {
                 .map(mapper::toResponse)
                 .flatMap(response -> ServerResponse.status(HttpStatus.OK)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .bodyValue(response));
+                        .bodyValue(ResponseUtil.responseSuccess(response)));
     }
 }
